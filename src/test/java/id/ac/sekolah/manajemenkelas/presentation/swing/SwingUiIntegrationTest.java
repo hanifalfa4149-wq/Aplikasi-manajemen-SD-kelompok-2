@@ -87,6 +87,9 @@ class SwingUiIntegrationTest {
         assertTrue(NavRoute.TEACHERS.isAuthorizedForRole(RoleMapper.ROLE_ADMIN));
         assertTrue(NavRoute.ACADEMIC_YEARS.isAuthorizedForRole(RoleMapper.ROLE_ADMIN));
         assertFalse(NavRoute.TEACHER_SCOPE.isAuthorizedForRole(RoleMapper.ROLE_ADMIN));
+        assertFalse(NavRoute.ATTENDANCE.isAuthorizedForRole(RoleMapper.ROLE_ADMIN));
+        assertFalse(NavRoute.ASSESSMENTS.isAuthorizedForRole(RoleMapper.ROLE_ADMIN));
+        assertFalse(NavRoute.STUDENT_SCORES.isAuthorizedForRole(RoleMapper.ROLE_ADMIN));
 
         assertTrue(NavRoute.DASHBOARD.isAuthorizedForRole(RoleMapper.ROLE_TEACHER));
         assertFalse(NavRoute.STUDENTS.isAuthorizedForRole(RoleMapper.ROLE_TEACHER));
@@ -123,6 +126,9 @@ class SwingUiIntegrationTest {
                         frame.getAppShellPanel().navigateTo(route);
                     }
                 }
+                // Rute operasional guru harus ditolak untuk admin dan kembali ke dashboard
+                frame.getAppShellPanel().navigateTo(NavRoute.ATTENDANCE);
+                assertEquals(NavRoute.DASHBOARD, frame.getAppShellPanel().getCurrentRoute());
                 holder[0] = frame;
             });
 

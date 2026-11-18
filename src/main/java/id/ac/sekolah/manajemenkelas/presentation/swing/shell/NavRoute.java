@@ -23,9 +23,9 @@ public enum NavRoute {
     STUDENT_PLACEMENTS("Akademik", "Penempatan Siswa", "Penempatan awal, naik kelas, pindah kelas, dan kelulusan", BotanicalIcons.Type.PLACEMENT, true, false),
     TEACHER_SCOPE("Akademik", "Kelas & Siswa Diampu", "Daftar wali kelas, jadwal mengajar, dan siswa dalam cakupan Anda", BotanicalIcons.Type.CLASSROOM, false, true),
 
-    ATTENDANCE("Operasional", "Absensi", "Pencatatan kehadiran harian (Hadir, Sakit, Izin, Alpa)", BotanicalIcons.Type.ATTENDANCE, true, true),
-    ASSESSMENTS("Operasional", "Penilaian", "Kelola agenda kuis, tugas, UTS, UAS, praktik, dan proyek", BotanicalIcons.Type.ASSESSMENT, true, true),
-    STUDENT_SCORES("Operasional", "Nilai Siswa", "Input, pembaruan, dan pantauan nilai per penilaian atau siswa", BotanicalIcons.Type.SCORES, true, true),
+    ATTENDANCE("Operasional", "Absensi", "Pencatatan kehadiran harian (Hadir, Sakit, Izin, Alpa)", BotanicalIcons.Type.ATTENDANCE, false, true),
+    ASSESSMENTS("Operasional", "Penilaian", "Kelola agenda kuis, tugas, UTS, UAS, praktik, dan proyek", BotanicalIcons.Type.ASSESSMENT, false, true),
+    STUDENT_SCORES("Operasional", "Nilai Siswa", "Input, pembaruan, dan pantauan nilai per penilaian atau siswa", BotanicalIcons.Type.SCORES, false, true),
 
     REPORT_ACADEMIC("Laporan", "Laporan Akademik", "Sebaran siswa aktif per kelas, kapasitas, dan jenis kelamin", BotanicalIcons.Type.REPORTS, true, true),
     REPORT_ATTENDANCE("Laporan", "Laporan Absensi", "Rekapitulasi kehadiran per kelas dan rentang tanggal", BotanicalIcons.Type.REPORTS, true, true),

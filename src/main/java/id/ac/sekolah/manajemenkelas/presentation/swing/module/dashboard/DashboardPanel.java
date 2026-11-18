@@ -138,6 +138,8 @@ public class DashboardPanel extends JPanel implements ScreenPage {
     private final StyledTable attendanceTable = new StyledTable(attendanceModel);
     private final DefaultTableModel assessmentModel = createReadOnlyModel(new String[]{"Judul Penilaian", "Jenis", "Tanggal", "Maks."});
     private final StyledTable assessmentTable = new StyledTable(assessmentModel);
+    private final SecondaryButton openAtt = new SecondaryButton("Lihat Absensi");
+    private final SecondaryButton openAss = new SecondaryButton("Kelola Penilaian");
 
     private final JPanel scrollContent = new JPanel();
     private final StateDeckPanel stateDeck;
@@ -251,9 +253,11 @@ public class DashboardPanel extends JPanel implements ScreenPage {
         attHead.setOpaque(false);
         JLabel attTitle = new JLabel("Aktivitas Absensi Hari Ini (" + LocalDate.now() + ")");
         attTitle.setFont(BotanicalTheme.FONT_SUBTITLE);
-        SecondaryButton openAtt = new SecondaryButton("Lihat Absensi");
-        openAtt.setPreferredSize(new Dimension(120, 30));
-        openAtt.addActionListener(e -> navigateTo.accept(NavRoute.ATTENDANCE));
+        openAtt.setPreferredSize(new Dimension(135, 30));
+        openAtt.addActionListener(e -> {
+            boolean isAdmin = RoleMapper.ROLE_ADMIN.equalsIgnoreCase(container.getSessionContext().getRole());
+            navigateTo.accept(isAdmin ? NavRoute.REPORT_ATTENDANCE : NavRoute.ATTENDANCE);
+        });
         attHead.add(attTitle, BorderLayout.WEST);
         attHead.add(openAtt, BorderLayout.EAST);
         attendanceCardPanel.add(attHead, BorderLayout.NORTH);
@@ -265,9 +269,11 @@ public class DashboardPanel extends JPanel implements ScreenPage {
         assHead.setOpaque(false);
         JLabel assTitle = new JLabel("Penilaian Akademik Terbaru");
         assTitle.setFont(BotanicalTheme.FONT_SUBTITLE);
-        SecondaryButton openAss = new SecondaryButton("Kelola Penilaian");
         openAss.setPreferredSize(new Dimension(138, 30));
-        openAss.addActionListener(e -> navigateTo.accept(NavRoute.ASSESSMENTS));
+        openAss.addActionListener(e -> {
+            boolean isAdmin = RoleMapper.ROLE_ADMIN.equalsIgnoreCase(container.getSessionContext().getRole());
+            navigateTo.accept(isAdmin ? NavRoute.REPORT_SCORES : NavRoute.ASSESSMENTS);
+        });
         assHead.add(assTitle, BorderLayout.WEST);
         assHead.add(openAss, BorderLayout.EAST);
         assessmentCardPanel.add(assHead, BorderLayout.NORTH);
@@ -283,6 +289,9 @@ public class DashboardPanel extends JPanel implements ScreenPage {
     @Override
     public void refreshData() {
         feedbackBanner.clear();
+        boolean isAdmin = RoleMapper.ROLE_ADMIN.equalsIgnoreCase(container.getSessionContext().getRole());
+        openAtt.setText(isAdmin ? "Laporan Absensi" : "Lihat Absensi");
+        openAss.setText(isAdmin ? "Laporan Nilai" : "Kelola Penilaian");
         rebuildQuickActions();
 
         AsyncTaskRunner.run(
@@ -426,22 +435,30 @@ public class DashboardPanel extends JPanel implements ScreenPage {
         quickActionsPanel.removeAll();
         boolean isAdmin = RoleMapper.ROLE_ADMIN.equalsIgnoreCase(container.getSessionContext().getRole());
 
-        PrimaryButton absBtn = new PrimaryButton("Catat Absensi", BotanicalIcons.get(BotanicalIcons.Type.ATTENDANCE, 15, BotanicalTheme.WHITE));
-        absBtn.addActionListener(e -> navigateTo.accept(NavRoute.ATTENDANCE));
-        quickActionsPanel.add(absBtn);
-
         if (isAdmin) {
-            SecondaryButton studentBtn = new SecondaryButton("Data Siswa");
+            PrimaryButton studentBtn = new PrimaryButton("Data Siswa", BotanicalIcons.get(BotanicalIcons.Type.STUDENTS, 15, BotanicalTheme.WHITE));
             studentBtn.addActionListener(e -> navigateTo.accept(NavRoute.STUDENTS));
             quickActionsPanel.add(studentBtn);
+
+            SecondaryButton teacherBtn = new SecondaryButton("Data Guru");
+            teacherBtn.addActionListener(e -> navigateTo.accept(NavRoute.TEACHERS));
+            quickActionsPanel.add(teacherBtn);
 
             SecondaryButton placeBtn = new SecondaryButton("Penempatan");
             placeBtn.addActionListener(e -> navigateTo.accept(NavRoute.STUDENT_PLACEMENTS));
             quickActionsPanel.add(placeBtn);
         } else {
+            PrimaryButton absBtn = new PrimaryButton("Catat Absensi", BotanicalIcons.get(BotanicalIcons.Type.ATTENDANCE, 15, BotanicalTheme.WHITE));
+            absBtn.addActionListener(e -> navigateTo.accept(NavRoute.ATTENDANCE));
+            quickActionsPanel.add(absBtn);
+
             SecondaryButton scoreBtn = new SecondaryButton("Input Nilai");
             scoreBtn.addActionListener(e -> navigateTo.accept(NavRoute.STUDENT_SCORES));
             quickActionsPanel.add(scoreBtn);
+
+            SecondaryButton scopeBtn = new SecondaryButton("Kelas Diampu");
+            scopeBtn.addActionListener(e -> navigateTo.accept(NavRoute.TEACHER_SCOPE));
+            quickActionsPanel.add(scopeBtn);
         }
 
         quickActionsPanel.revalidate();

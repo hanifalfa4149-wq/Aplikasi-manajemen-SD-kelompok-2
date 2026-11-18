@@ -145,6 +145,10 @@ public class AppShellPanel extends JPanel {
         return pages.get(route);
     }
 
+    public NavRoute getCurrentRoute() {
+        return currentRoute;
+    }
+
     private void handleLogout() {
         boolean confirm = ConfirmationDialog.showConfirm(
                 this,
